@@ -3,14 +3,14 @@ import numpy as np
 t = np.loadtxt('temps_10days.txt', comments='#')
 
 print('2:')
-print('Средняя:', np.mean(t))
-print('Минимальная:',np.min(t))
-print('Максимальная:',np.max(t))
+print(f'Средняя: {np.mean(t)}')
+print(f'Минимальная: {np.min(t)}')
+print(f'Максимальная: {np.max(t)}')
 print()
 
 print('3:')
-print('Жарко:',(t > 25).sum())
-print('Холодно:',(t < 18).sum())
+print(f'Жарко: {(t > 25).sum()}')
+print(f'Холодно: {(t < 18).sum()}')
 print()
 
 print('4:')
@@ -22,16 +22,16 @@ print()
 
 print('5:')
 index = t.argmax()
-print('День:', index // 24 + 1)
-print('Час:', index % 24 + 1)
-print('Температура:', t[index])
+print(f'День: {index // 24 + 1}')
+print(f'Час: {index % 24 + 1}')
+print(f'Температура: {t[index]}')
 print()
 
 print('6:')
 mean_t = t.mean()
 std_t = t.std()
 mask = np.abs(t - mean_t) > 3 * std_t
-print('Количество аномалий:', mask.sum())
+print(f'Количество аномалий: {mask.sum()}')
 print('Какие:')
 for x in t[mask]:
     print(x)
